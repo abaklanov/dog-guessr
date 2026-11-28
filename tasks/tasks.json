@@ -1,0 +1,42 @@
+[
+    {
+        "category": "functional",
+        "description": "Game window is 50% of the screen height and does not scroll",
+        "steps": [
+            "Open the game window",
+            "Verify the window is 50% of the screen height",
+            "Verify the window does not scroll"
+        ],
+        "passes": true
+    },
+    {
+        "category": "functional",
+        "description": "Put corgi to the right position",
+        "steps": [
+            "Open the game window",
+            "Corgi should be positioned to the right of the screen, 25% from the right edge",
+            "Corgi should be on top of the ground"
+        ],
+        "passes": false
+    },
+    {
+        "category": "functional",
+        "description": "In mobile view clouds should be bigger",
+        "steps": [
+            "Open the game window in mobile view",
+            "Clouds should be bigger"
+        ],
+        "passes": false
+    },
+    {
+        "category": "functional",
+        "description": "The project should have to be covered by tests",
+        "steps": [
+            "Search all existing tests",
+            "If there are no tests, create some and cover the components that are not covered by tests",
+            "Run the tests",
+            "Verify that the tests are passing",
+        ],
+        "passes": false
+    }
+]

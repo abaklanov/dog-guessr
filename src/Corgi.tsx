@@ -27,7 +27,7 @@ function Corgi({ isRunning }: CorgiProps) {
 
   return (
     <div
-      className={`absolute -bottom-3 left-100 z-40 -translate-x-1/2 overflow-hidden ${
+      className={`absolute bottom-0 left-100 z-40 -translate-x-1/2 overflow-hidden ${
         isRunning ? 'h-36 w-64' : 'h-44 w-48'
       }`}
     >

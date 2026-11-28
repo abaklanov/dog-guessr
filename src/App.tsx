@@ -11,8 +11,8 @@ function App() {
   const [isRunning, setIsRunning] = useState(false)
 
   return (
-    <div className="flex w-full flex-col">
-      <div className="relative h-[32.5rem] w-full overflow-x-hidden">
+    <div className="flex h-svh w-full flex-col overflow-hidden">
+      <div className="relative h-[50svh] w-full overflow-hidden">
         <ParallaxLayer
           src={background}
           isRunning={isRunning}
@@ -35,17 +35,17 @@ function App() {
           src={forest}
           isRunning={isRunning}
           duration="22s"
-          className="absolute -bottom-13 left-0 z-20 w-[200%]"
+          className="absolute bottom-0 left-0 z-20 w-[200%]"
         />
         <ParallaxLayer
           src={ground}
           isRunning={isRunning}
           duration="12s"
-          className="absolute -bottom-30 left-0 z-30 w-[200%]"
+          className="absolute bottom-0 left-0 z-30 w-[200%]"
         />
         <Corgi isRunning={isRunning} />
       </div>
-      <div className="mt-30 flex flex-col items-center gap-4 py-6">
+      <div className="flex flex-col items-center gap-4 py-6">
         <h1 className="text-3xl font-semibold tracking-tight">Dog Guessr</h1>
         <button
           type="button"

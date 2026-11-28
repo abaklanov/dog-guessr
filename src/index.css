@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
 @keyframes parallax-scroll {
   from {
     transform: translateX(0);
