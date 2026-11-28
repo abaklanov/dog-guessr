@@ -5,41 +5,47 @@ import forest from './assets/forest.png'
 import ground from './assets/ground.png'
 import sun from './assets/sun.png'
 import Corgi from './Corgi.tsx'
+import ParallaxLayer from './ParallaxLayer.tsx'
 
 function App() {
   const [isRunning, setIsRunning] = useState(false)
 
   return (
     <div className="flex w-full flex-col">
-      <div className="relative flex h-[32.5rem] w-full flex-row flex-nowrap">
-        <img
+      <div className="relative h-[32.5rem] w-full overflow-x-hidden">
+        <ParallaxLayer
           src={background}
-          alt=""
-          className="relative z-0 h-full w-full object-cover object-bottom"
+          isRunning={isRunning}
+          duration="80s"
+          className="absolute inset-y-0 left-0 z-0 h-full w-[200%]"
+          imageClassName="h-full w-1/2 max-w-none shrink-0 object-cover object-bottom"
         />
         <img
           src={sun}
           alt=""
           className="absolute top-0 right-8 z-[5] w-40"
         />
-        <img
+        <ParallaxLayer
           src={clouds}
-          alt=""
-          className="absolute inset-x-0 -top-15 z-10 w-full"
+          isRunning={isRunning}
+          duration="40s"
+          className="absolute -top-15 left-0 z-10 w-[200%]"
         />
-        <img
+        <ParallaxLayer
           src={forest}
-          alt=""
-          className="absolute inset-x-0 -bottom-13 z-20 w-full"
+          isRunning={isRunning}
+          duration="22s"
+          className="absolute -bottom-13 left-0 z-20 w-[200%]"
         />
-        <img
+        <ParallaxLayer
           src={ground}
-          alt=""
-          className="absolute inset-x-0 -bottom-30 z-30 w-full"
+          isRunning={isRunning}
+          duration="12s"
+          className="absolute -bottom-30 left-0 z-30 w-[200%]"
         />
         <Corgi isRunning={isRunning} />
       </div>
-      <div className="flex flex-col items-center gap-4 py-6 mt-30">
+      <div className="mt-30 flex flex-col items-center gap-4 py-6">
         <h1 className="text-3xl font-semibold tracking-tight">Dog Guessr</h1>
         <button
           type="button"
