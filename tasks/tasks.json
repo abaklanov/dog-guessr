@@ -17,7 +17,7 @@
             "Corgi should be positioned to the right of the screen, 25% from the right edge",
             "Corgi should be on top of the ground"
         ],
-        "passes": false
+        "passes": true
     },
     {
         "category": "functional",
@@ -35,8 +35,18 @@
             "Search all existing tests",
             "If there are no tests, create some and cover the components that are not covered by tests",
             "Run the tests",
-            "Verify that the tests are passing",
+            "Verify that the tests are passing"
         ],
         "passes": false
-    }
+    },
+    {
+        "category": "functional",
+        "description": "Put corgi to the right position",
+        "steps": [
+            "Open the game window",
+            "Corgi should be positioned to the left of the screen, 25% from the left edge",
+            "Corgi should be on top of the ground"
+        ],
+        "passes": false
+    },
 ]
