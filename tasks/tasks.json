@@ -76,16 +76,6 @@
     },
     {
         "category": "functional",
-        "description": "The sky background should have an offset of 10% of the ground height on the bottom",
-        "steps": [
-            "Open the game window",
-            "Sky background should have an offset of 10% of the ground height on the bottom",
-            "Blue background is not seen through gaps in the ground",
-        ],
-        "passes": false
-    },
-    {
-        "category": "functional",
         "description": "Add background under the game window",
         "steps": [
             "Open the game window",
@@ -246,6 +236,14 @@
             "get the list of breeds from the dog api",
             "cache the list of breeds",
             "cache for a week"
+        ],
+        "passes": false
+    },
+    {
+        "category": "bugfix",
+        "description": "When the player makes a mistake, show the wrong answer with a red background",
+        "steps": [
+            "When the player makes a mistake, the button gets red"
         ],
         "passes": false
     },
