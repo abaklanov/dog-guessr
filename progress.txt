@@ -11,3 +11,5 @@ Moved the corgi under the ground strip so the flowers paint in front of it.
 Added a light backdrop from 10% of the ground height above the stage bottom to the bottom of the screen, behind the ground.
 
 Added a quiz area under the stage. Start hides after a click and sets the scene running so the corgi runs.
+
+Added a gate that slides from the right to the corgi over 2 seconds. The run stops when the transition ends.

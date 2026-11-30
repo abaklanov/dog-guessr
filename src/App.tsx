@@ -4,6 +4,7 @@ import clouds from './assets/clouds.png'
 import forest from './assets/forest.png'
 import ground from './assets/ground.png'
 import sun from './assets/sun.png'
+import { Barrier } from './Barrier'
 import Corgi from './Corgi'
 import ParallaxLayer from './ParallaxLayer'
 import QuizArea from './QuizArea'
@@ -32,6 +33,7 @@ const forestBottom = `calc(${sceneSpan(forestBottomOffset)})`
 
 function App() {
   const [isRunning, setIsRunning] = useState(false)
+  const [showBarrier, setShowBarrier] = useState(false)
 
   return (
     <div
@@ -86,8 +88,14 @@ function App() {
           tileWidth={groundTileWidth}
         />
         <Corgi isRunning={isRunning} />
+        {showBarrier ? <Barrier onReach={() => setIsRunning(false)} /> : null}
       </div>
-      <QuizArea onStart={() => setIsRunning(true)} />
+      <QuizArea
+        onStart={() => {
+          setShowBarrier(true)
+          setIsRunning(true)
+        }}
+      />
     </div>
   )
 }

@@ -121,6 +121,6 @@
             "The whole sequence should take 2 seconds",
             "Corgi should stop when the barrier is reached"
         ],
-        "passes": false
+        "passes": true
     }
 ]
