@@ -28,14 +28,14 @@
             "If there's a gap on top due to sky moving down, the blue background can be introduced to fill the gap"
         ],
         "importance": "high",
-        "passes": false
+        "passes": true
     },
     {
         "category": "bugfix",
-        "description": "corgi is located a couple of pixels above the ground, should be presicely on top",
+        "description": "corgi is located a couple of pixels above the ground, should be presicely on top of the grass",
         "steps": [
             "Open the game window",
-            "Corgi should be on the ground, not a couple of pixels above it"
+            "Corgi should be on the grass, not a couple of pixels above it"
         ],
         "importance": "high",
         "passes": false

@@ -13,7 +13,7 @@ function App() {
   return (
     <div className="h-svh w-full">
       <div
-        className="relative h-[50svh] w-full overflow-hidden"
+        className="relative h-[50svh] w-full overflow-hidden bg-[#63cbfc]"
         style={{
           ['--ground-height' as string]: 'calc(50svh * 198 / 922)',
           ['--sky-height' as string]: 'calc(50svh * 724 / 922)',
@@ -23,7 +23,7 @@ function App() {
       >
         <ParallaxLayer
           src={background}
-          className="absolute bottom-[var(--ground-height)] z-0 h-[var(--sky-height)]"
+          className="absolute bottom-[var(--ground-line)] z-0 h-[var(--sky-height)]"
           duration="80s"
           isRunning={isRunning}
         />
