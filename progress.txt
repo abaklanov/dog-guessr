@@ -29,3 +29,9 @@ The next dog photo loads under the skeleton from the moment of Start or the bree
 After a wrong answer the corgi stays sad, then sits idle. The gate it reached stays put until the next correct answer.
 
 The jumping corgi's body is scaled up to the running corgi's body, with its feet on the grass.
+
+On a narrow screen the gate keeps the speed it has at 1024px, so the approach finishes sooner and the leaving gate clears the screen.
+
+In portrait on a phone the gate moves twice that fast, so it leaves the screen sooner.
+
+On a portrait phone the jump runs its full length, and the gate being jumped is off the left edge before the dog lands.

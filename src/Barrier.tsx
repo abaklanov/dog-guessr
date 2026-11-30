@@ -1,8 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import barrier from './assets/barrier.png'
+import { jumpDurationMs } from './Corgi'
 
 const approachDurationMs = 2000
-const approachDuration = `${approachDurationMs}ms`
+const referenceStageWidth = 1024
+const portraitPhoneWidth = 600
+const portraitSpeedScale = 2
+const exitBeforeLandingMs = 100
 const barrierImageSize = { width: 1536, height: 1024 }
 const barrierOpaqueBounds = { left: 384, top: 326, right: 1152, bottom: 729 }
 const corgiHeight = '18svh'
@@ -39,7 +43,7 @@ function gateLeft(mode: BarrierMode, moving: boolean) {
   return moving ? meetingLeft : startLeft
 }
 
-function durationAtApproachSpeed(stage: HTMLElement, from: string, to: string) {
+function measureDistance(stage: HTMLElement, from: string, to: string) {
   const probe = document.createElement('div')
   probe.style.position = 'absolute'
   probe.style.left = '0px'
@@ -48,11 +52,32 @@ function durationAtApproachSpeed(stage: HTMLElement, from: string, to: string) {
     probe.style.left = left
     return probe.offsetLeft
   }
-  const approachDistance = Math.abs(readLeft(meetingLeft) - readLeft(startLeft))
-  const travelDistance = Math.abs(readLeft(to) - readLeft(from))
+  const distance = Math.abs(readLeft(to) - readLeft(from))
   probe.remove()
-  if (approachDistance === 0) return approachDurationMs
-  return Math.round((approachDurationMs * travelDistance) / approachDistance)
+  return distance
+}
+
+function durationAtApproachSpeed(stage: HTMLElement, from: string, to: string) {
+  const travelDistance = measureDistance(stage, from, to)
+  const approachDistance = measureDistance(stage, startLeft, meetingLeft)
+  const reference = document.createElement('div')
+  reference.style.position = 'absolute'
+  reference.style.width = `${referenceStageWidth}px`
+  reference.style.visibility = 'hidden'
+  document.body.appendChild(reference)
+  const referenceApproach = measureDistance(reference, startLeft, meetingLeft)
+  reference.remove()
+  const portraitPhone = window.innerWidth < window.innerHeight && window.innerWidth < portraitPhoneWidth
+  const speedScale = portraitPhone ? portraitSpeedScale : 1
+  let speedDistance = Math.max(approachDistance, referenceApproach) * speedScale
+  if (portraitPhone) {
+    const exitDistance = measureDistance(stage, meetingLeft, exitLeft)
+    const exitBudgetMs = jumpDurationMs - exitBeforeLandingMs
+    const exitDuration = (approachDurationMs * exitDistance) / speedDistance
+    if (exitDuration > exitBudgetMs) speedDistance = (approachDurationMs * exitDistance) / exitBudgetMs
+  }
+  if (speedDistance === 0) return approachDurationMs
+  return Math.round((approachDurationMs * travelDistance) / speedDistance)
 }
 
 export function Barrier({ mode, onReach, onExited }: BarrierProps) {
@@ -69,10 +94,9 @@ export function Barrier({ mode, onReach, onExited }: BarrierProps) {
   const moving = seenMode === mode && travel
 
   useLayoutEffect(() => {
-    if (mode === 'approach') return
     const stage = imageRef.current?.parentElement
     if (!stage) return
-    const from = mode === 'exit' ? meetingLeft : outsideRight
+    const from = mode === 'exit' ? meetingLeft : mode === 'enter' ? outsideRight : startLeft
     const to = mode === 'exit' ? exitLeft : meetingLeft
     setMatchedDurationMs(durationAtApproachSpeed(stage, from, to))
   }, [mode])
@@ -102,7 +126,7 @@ export function Barrier({ mode, onReach, onExited }: BarrierProps) {
         bottom: barrierBottom,
         left: gateLeft(mode, moving),
         transitionProperty: 'left',
-        transitionDuration: mode === 'approach' ? approachDuration : `${matchedDurationMs}ms`,
+        transitionDuration: `${matchedDurationMs}ms`,
         transitionTimingFunction: 'linear',
       }}
       onTransitionEnd={(event) => {

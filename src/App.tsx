@@ -41,6 +41,7 @@ function App() {
   const [gates, setGates] = useState<Gate[]>([])
   const [asking, setAsking] = useState(false)
   const nextGateId = useRef(0)
+  const reachedDuringJump = useRef(false)
   const isRunning = pose === 'running'
 
   const beginApproach = useCallback(() => {
@@ -60,12 +61,19 @@ function App() {
         setAsking(true)
         return
       }
+      if (reachedDuringJump.current) {
+        reachedDuringJump.current = false
+        setPose('idle')
+        setAsking(true)
+        return
+      }
       setPose('running')
     }, delay)
     return () => window.clearTimeout(id)
   }, [pose])
 
   function holdNextGate() {
+    reachedDuringJump.current = false
     nextGateId.current += 1
     const id = nextGateId.current
     setAsking(false)
@@ -140,6 +148,10 @@ function App() {
             key={gate.id}
             mode={gate.mode}
             onReach={() => {
+              if (pose === 'jumping') {
+                reachedDuringJump.current = true
+                return
+              }
               setPose('idle')
               setAsking(true)
             }}

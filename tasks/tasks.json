@@ -295,6 +295,6 @@
             "The barrier should move faster in mobile screen and eventually leave the sight",
         ],
         "importance": "critical",
-        "passes": false
+        "passes": true
     }
 ]
