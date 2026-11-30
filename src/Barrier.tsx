@@ -11,8 +11,10 @@ const corgiCenter = '25%'
 const runFrameSize = { width: 772, height: 496 }
 
 const barrierOpaqueHeight = barrierOpaqueBounds.bottom - barrierOpaqueBounds.top
+const barrierOpaqueWidth = barrierOpaqueBounds.right - barrierOpaqueBounds.left
 const barrierHeight = `calc(${barrierVisibleHeight} * ${barrierImageSize.height} / ${barrierOpaqueHeight})`
 const barrierWidth = `calc(${barrierHeight} * ${barrierImageSize.width} / ${barrierImageSize.height})`
+export const barrierVisibleWidth = `calc(${barrierWidth} * ${barrierOpaqueWidth} / ${barrierImageSize.width})`
 const footPadding = barrierImageSize.height - barrierOpaqueBounds.bottom
 const barrierFootDrop = '2px'
 const barrierBottom = `calc(var(--ground-line) - ${barrierHeight} * ${footPadding} / ${barrierImageSize.height} - ${barrierFootDrop})`

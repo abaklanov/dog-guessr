@@ -1,13 +1,13 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import background from './assets/background.png'
 import clouds from './assets/clouds.png'
 import forest from './assets/forest.png'
 import ground from './assets/ground.png'
 import sun from './assets/sun.png'
 import { Barrier } from './Barrier'
-import Corgi from './Corgi'
+import { Corgi, jumpDurationMs, sadDurationMs, type CorgiPose } from './Corgi'
 import ParallaxLayer from './ParallaxLayer'
-import QuizArea from './QuizArea'
+import { QuizArea } from './QuizArea'
 
 const skyStripSize = { width: 2172, height: 724 }
 const groundSize = { width: 2168, height: 198 }
@@ -32,8 +32,25 @@ const grassLine = `calc(${sceneSpan(grassLineFromBottom)})`
 const forestBottom = `calc(${sceneSpan(forestBottomOffset)})`
 
 function App() {
-  const [isRunning, setIsRunning] = useState(false)
+  const [pose, setPose] = useState<CorgiPose>('idle')
   const [showBarrier, setShowBarrier] = useState(false)
+  const [approachId, setApproachId] = useState(0)
+  const [asking, setAsking] = useState(false)
+  const isRunning = pose === 'running'
+
+  const beginApproach = useCallback(() => {
+    setAsking(false)
+    setPose('running')
+    setShowBarrier(true)
+    setApproachId((current) => current + 1)
+  }, [])
+
+  useEffect(() => {
+    if (pose !== 'jumping' && pose !== 'sad') return
+    const delay = pose === 'sad' ? sadDurationMs : jumpDurationMs
+    const id = window.setTimeout(beginApproach, delay)
+    return () => window.clearTimeout(id)
+  }, [pose, beginApproach])
 
   return (
     <div
@@ -87,13 +104,20 @@ function App() {
           isRunning={isRunning}
           tileWidth={groundTileWidth}
         />
-        <Corgi isRunning={isRunning} />
-        {showBarrier ? <Barrier onReach={() => setIsRunning(false)} /> : null}
+        <Corgi pose={pose} />
+        {showBarrier ? (
+          <Barrier key={approachId} onReach={() => {
+            setPose('idle')
+            setAsking(true)
+          }} />
+        ) : null}
       </div>
       <QuizArea
-        onStart={() => {
-          setShowBarrier(true)
-          setIsRunning(true)
+        asking={asking}
+        onStart={beginApproach}
+        onAnswer={(correct) => {
+          setAsking(false)
+          setPose(correct ? 'jumping' : 'sad')
         }}
       />
     </div>

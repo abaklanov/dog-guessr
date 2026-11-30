@@ -145,6 +145,60 @@
             "if the answer is wriong, the corgi should get sad for 2 seconds",
             "the quiz will continue with the next question",
         ],
+        "passes": true
+    },
+    {
+        "category": "bugfix",
+        "description": "If the player made a mistake, the corgi gets sad, but it doesn't run for the next barrier",
+        "steps": [
+            "If the player makes a mistake the corgi stays in the same position, not running for the next barrier",
+        ],
+        "importance": "high",
+        "passes": false
+    },
+    {
+        "category": "ui",
+        "description": "Corgi should stay at the same position when jumping, x coordinates wise",
+        "steps": [
+            "when the corgi jumps, the x coordinates should not change",
+            "the barrier moves below the corgi to the left and leaves the screen",
+            "another barrier should appear on the right side of the screen",
+            "after the jump phase, the corgi continues to run up until the barrier is reached"
+        ],
+        "importance": "high",
+        "passes": false
+    },
+    {
+        "category": "ui",
+        "description": "When there's a quiz question coming through a request, show a skeleton loader",
+        "steps": [
+            "when the quiz question is coming through a request, show a skeleton loader",
+            "skeleton loader should be displayed in the center of the quiz",
+            "build skeleton loader using tailwind css"
+        ],
+        "importance": "high",
+        "passes": false
+    },
+    {
+        "category": "ui",
+        "description": "There should be no Submit button in the quiz question",
+        "steps": [
+            "when the player clicks on the answer option, it should change color to green or red",
+            "green color should mean that the answer is correct",
+            "red color should mean that the answer is wrong",
+            "the color should change immediately without any animation",
+        ],
+        "passes": false
+    },
+    {
+        "category": "ui",
+        "description": "There should be a track for the score",
+        "steps": [
+            "the track is 5 cicles connected with a line",
+            "track is located in the top of the page",
+            "track should be responsive",
+            "in the end of the track there should be a bone picture, depicting the win",
+        ],
         "passes": false
     },
     {
