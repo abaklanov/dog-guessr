@@ -25,3 +25,5 @@ The quiz shows a pulsing photo-and-options skeleton in the center while the corg
 A breed click answers on its own. The clicked button turns green or red immediately, the other buttons stay brown and lock, and the Correct/Wrong line is gone.
 
 The next dog photo loads under the skeleton from the moment of Start or the breed click, and the skeleton stays until that photo has loaded.
+
+After a wrong answer the corgi stays sad, then sits idle. The gate it reached stays put until the next correct answer.

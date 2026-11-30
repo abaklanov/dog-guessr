@@ -149,12 +149,13 @@
     },
     {
         "category": "bugfix",
-        "description": "If the player made a mistake, the corgi gets sad, but it doesn't run for the next barrier",
+        "description": "If the player made a mistake, the corgi gets sad, but it should stay still and not run for the next barrier",
         "steps": [
             "If the player makes a mistake the corgi stays in the same position, not running for the next barrier",
+            "The barrier stays in place until the next correct answer",
         ],
         "importance": "critical",
-        "passes": false
+        "passes": true
     },
     {
         "category": "ui",

@@ -54,10 +54,16 @@ function App() {
   useEffect(() => {
     if (pose !== 'jumping' && pose !== 'sad') return
     const delay = pose === 'sad' ? sadDurationMs : jumpDurationMs
-    const resume = pose === 'sad' ? beginApproach : () => setPose('running')
-    const id = window.setTimeout(resume, delay)
+    const id = window.setTimeout(() => {
+      if (pose === 'sad') {
+        setPose('idle')
+        setAsking(true)
+        return
+      }
+      setPose('running')
+    }, delay)
     return () => window.clearTimeout(id)
-  }, [pose, beginApproach])
+  }, [pose])
 
   function holdNextGate() {
     nextGateId.current += 1
