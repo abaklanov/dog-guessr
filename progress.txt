@@ -27,3 +27,5 @@ A breed click answers on its own. The clicked button turns green or red immediat
 The next dog photo loads under the skeleton from the moment of Start or the breed click, and the skeleton stays until that photo has loaded.
 
 After a wrong answer the corgi stays sad, then sits idle. The gate it reached stays put until the next correct answer.
+
+The jumping corgi's body is scaled up to the running corgi's body, with its feet on the grass.

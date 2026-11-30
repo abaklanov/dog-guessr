@@ -285,6 +285,16 @@
             "Jumping corgi is smaller than the running corgi",
             "Jumping corgi should be scaled to the same height as the running corgi",
         ],
+        "passes": true
+    },
+    {
+        "category": "bugfix",
+        "description": "In mobile screen the barrieer is too slow and barely leaves the sight",
+        "steps": [
+            "In mobile screen the barrier is too slow and barely leaves the sight",
+            "The barrier should move faster in mobile screen and eventually leave the sight",
+        ],
+        "importance": "critical",
         "passes": false
     }
 ]

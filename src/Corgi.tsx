@@ -7,15 +7,21 @@ import sadSprite from './assets/corgi-sad.png'
 const FRAME_MS = 500
 const FRAME_COUNT = 2
 const corgiHeight = '18svh'
+const runFrameSize = { width: 772, height: 496 }
+const runFootPadding = 40
+const runBottom = `calc(var(--ground-line) - ${corgiHeight} * ${runFootPadding} / ${runFrameSize.height})`
+const runOpaqueHeight = 465
 const jumpFrameSize = { width: 543, height: 362 }
+const jumpOpaqueHeight = 256
+const jumpGroundFrameBottom = 337
+const jumpFootPadding = jumpFrameSize.height - jumpGroundFrameBottom
+const jumpHeight = `calc(${corgiHeight} * ${runOpaqueHeight} / ${runFrameSize.height} * ${jumpFrameSize.height} / ${jumpOpaqueHeight})`
+const jumpBottom = `calc(var(--ground-line) - ${jumpHeight} * ${jumpFootPadding} / ${jumpFrameSize.height})`
 const jumpColumns = 4
 const jumpFrameCount = 8
-const jumpGroundFrameBottom = 336
-const jumpFootPadding = jumpFrameSize.height - jumpGroundFrameBottom
 export const jumpDurationMs = 800
 const jumpFrameMs = jumpDurationMs / jumpFrameCount
 const corgiCenter = '25%'
-const jumpBottom = `calc(var(--ground-line) - ${corgiHeight} * ${jumpFootPadding} / ${jumpFrameSize.height})`
 
 const idleFrameSize = { width: 980, height: 910 }
 const idleHeadTop = 126
@@ -77,8 +83,12 @@ export function Corgi({ pose }: CorgiProps) {
 
     return (
       <div
-        className="absolute left-1/4 z-50 h-[18svh] -translate-x-1/2 overflow-hidden aspect-[543/362]"
-        style={{ bottom: jumpBottom }}
+        className="absolute left-1/4 z-50 -translate-x-1/2 overflow-hidden"
+        style={{
+          height: jumpHeight,
+          aspectRatio: `${jumpFrameSize.width} / ${jumpFrameSize.height}`,
+          bottom: jumpBottom,
+        }}
       >
         <img
           src={jumpSprite}
@@ -119,10 +129,15 @@ export function Corgi({ pose }: CorgiProps) {
 
   return (
     <div
-      className={`absolute left-1/4 z-30 h-[18svh] -translate-x-1/2 overflow-hidden ${pose === 'running'
-        ? 'bottom-[calc(var(--ground-line)-18svh*40/496)] aspect-[772/496]'
+      className={`absolute left-1/4 z-30 -translate-x-1/2 overflow-hidden ${pose === 'running'
+        ? ''
         : 'bottom-[calc(var(--ground-line)-18svh*40/910)] aspect-[980/910]'
         }`}
+      style={pose === 'running' ? {
+        height: corgiHeight,
+        aspectRatio: `${runFrameSize.width} / ${runFrameSize.height}`,
+        bottom: runBottom,
+      } : { height: corgiHeight }}
     >
       <img
         src={sprite}
