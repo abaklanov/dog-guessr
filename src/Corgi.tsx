@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { barrierVisibleWidth } from './Barrier'
 import idleSprite from './assets/corgi-idle.png'
 import jumpSprite from './assets/corgi-jumping.png'
 import runSprite from './assets/corgi-running.png'
@@ -15,11 +14,7 @@ const jumpGroundFrameBottom = 336
 const jumpFootPadding = jumpFrameSize.height - jumpGroundFrameBottom
 export const jumpDurationMs = 800
 const jumpFrameMs = jumpDurationMs / jumpFrameCount
-const runFrameSize = { width: 772, height: 496 }
 const corgiCenter = '25%'
-const runWidth = `calc(${corgiHeight} * ${runFrameSize.width} / ${runFrameSize.height})`
-const jumpWidth = `calc(${corgiHeight} * ${jumpFrameSize.width} / ${jumpFrameSize.height})`
-const jumpTravel = `calc(${runWidth} / 2 + ${barrierVisibleWidth} + ${jumpWidth} / 2)`
 const jumpBottom = `calc(var(--ground-line) - ${corgiHeight} * ${jumpFootPadding} / ${jumpFrameSize.height})`
 
 const idleFrameSize = { width: 980, height: 910 }
@@ -53,21 +48,6 @@ type CorgiProps = {
 
 export function Corgi({ pose }: CorgiProps) {
   const [frame, setFrame] = useState(0)
-  const [jumpProgress, setJumpProgress] = useState(0)
-
-  useEffect(() => {
-    if (pose !== 'jumping') return
-    const started = performance.now()
-    const id = window.setInterval(() => {
-      const progress = Math.min(1, (performance.now() - started) / jumpDurationMs)
-      setJumpProgress(progress)
-      if (progress === 1) window.clearInterval(id)
-    }, jumpFrameMs)
-    return () => {
-      window.clearInterval(id)
-      setJumpProgress(0)
-    }
-  }, [pose])
 
   useEffect(() => {
     setFrame(0)
@@ -97,11 +77,8 @@ export function Corgi({ pose }: CorgiProps) {
 
     return (
       <div
-        className="absolute z-50 h-[18svh] -translate-x-1/2 overflow-hidden aspect-[543/362]"
-        style={{
-          bottom: jumpBottom,
-          left: `calc(${corgiCenter} + (${jumpTravel}) * ${jumpProgress})`,
-        }}
+        className="absolute left-1/4 z-50 h-[18svh] -translate-x-1/2 overflow-hidden aspect-[543/362]"
+        style={{ bottom: jumpBottom }}
       >
         <img
           src={jumpSprite}

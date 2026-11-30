@@ -163,7 +163,7 @@
         "steps": [
             "If the player makes a mistake the corgi stays in the same position, not running for the next barrier",
         ],
-        "importance": "high",
+        "importance": "critical",
         "passes": false
     },
     {
@@ -176,15 +176,16 @@
             "after the jump phase, the corgi continues to run up until the barrier is reached"
         ],
         "importance": "high",
-        "passes": false
+        "passes": true
     },
     {
         "category": "ui",
         "description": "When there's a quiz question coming through a request, show a skeleton loader",
         "steps": [
-            "when the quiz question is coming through a request, show a skeleton loader",
+            "show skeleton, while the corgi is running also",
+            "show the skeleton when a quiz question is being loaded",
             "skeleton loader should be displayed in the center of the quiz",
-            "build skeleton loader using tailwind css"
+            "build skeleton loader using tailwind css as a separate component"
         ],
         "importance": "high",
         "passes": false

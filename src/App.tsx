@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import background from './assets/background.png'
 import clouds from './assets/clouds.png'
 import forest from './assets/forest.png'
 import ground from './assets/ground.png'
 import sun from './assets/sun.png'
-import { Barrier } from './Barrier'
+import { Barrier, type BarrierMode } from './Barrier'
 import { Corgi, jumpDurationMs, sadDurationMs, type CorgiPose } from './Corgi'
 import ParallaxLayer from './ParallaxLayer'
 import { QuizArea } from './QuizArea'
@@ -31,26 +31,50 @@ const underlayTop = `calc(${stageHeight} - ${sceneSpan(groundSize.height)} * ${g
 const grassLine = `calc(${sceneSpan(grassLineFromBottom)})`
 const forestBottom = `calc(${sceneSpan(forestBottomOffset)})`
 
+type Gate = {
+  id: number
+  mode: BarrierMode
+}
+
 function App() {
   const [pose, setPose] = useState<CorgiPose>('idle')
-  const [showBarrier, setShowBarrier] = useState(false)
-  const [approachId, setApproachId] = useState(0)
+  const [gates, setGates] = useState<Gate[]>([])
   const [asking, setAsking] = useState(false)
+  const nextGateId = useRef(0)
   const isRunning = pose === 'running'
 
   const beginApproach = useCallback(() => {
+    nextGateId.current += 1
+    const id = nextGateId.current
     setAsking(false)
     setPose('running')
-    setShowBarrier(true)
-    setApproachId((current) => current + 1)
+    setGates([{ id, mode: 'approach' }])
   }, [])
 
   useEffect(() => {
     if (pose !== 'jumping' && pose !== 'sad') return
     const delay = pose === 'sad' ? sadDurationMs : jumpDurationMs
-    const id = window.setTimeout(beginApproach, delay)
+    const resume = pose === 'sad' ? beginApproach : () => setPose('running')
+    const id = window.setTimeout(resume, delay)
     return () => window.clearTimeout(id)
   }, [pose, beginApproach])
+
+  function holdNextGate() {
+    nextGateId.current += 1
+    const id = nextGateId.current
+    setAsking(false)
+    setPose('jumping')
+    setGates((current) => [
+      ...current.map((gate) =>
+        gate.mode === 'approach' ? { ...gate, mode: 'exit' as const } : gate,
+      ),
+      { id, mode: 'enter' },
+    ])
+  }
+
+  function clearGate(id: number) {
+    setGates((current) => current.filter((gate) => gate.id !== id))
+  }
 
   return (
     <div
@@ -105,19 +129,28 @@ function App() {
           tileWidth={groundTileWidth}
         />
         <Corgi pose={pose} />
-        {showBarrier ? (
-          <Barrier key={approachId} onReach={() => {
-            setPose('idle')
-            setAsking(true)
-          }} />
-        ) : null}
+        {gates.map((gate) => (
+          <Barrier
+            key={gate.id}
+            mode={gate.mode}
+            onReach={() => {
+              setPose('idle')
+              setAsking(true)
+            }}
+            onExited={() => clearGate(gate.id)}
+          />
+        ))}
       </div>
       <QuizArea
         asking={asking}
         onStart={beginApproach}
         onAnswer={(correct) => {
+          if (correct) {
+            holdNextGate()
+            return
+          }
           setAsking(false)
-          setPose(correct ? 'jumping' : 'sad')
+          setPose('sad')
         }}
       />
     </div>

@@ -17,3 +17,5 @@ Added a gate that slides from the right to the corgi over 2 seconds. The run sto
 Added a breed quiz in the panel. A right answer jumps the corgi over the gate, a wrong answer shows the sad corgi for 2 seconds, then the next dog appears.
 
 Sized the sad corgi from the idle dog's head-to-paw span so the two bodies are the same height.
+
+On a correct answer the corgi jumps in place. The gate it reached slides off to the left while the next gate rolls in from outside the right edge at the same speed.
