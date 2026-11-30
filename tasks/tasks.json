@@ -38,11 +38,22 @@
             "Corgi should be on the grass, not a couple of pixels above it"
         ],
         "importance": "high",
-        "passes": false
+        "passes": true
     },
     {
         "category": "bugfix",
-        "description": "when rendered on a screen that longer thatn the background image width, there's a break in the scene. The game window should be rendered with no limit in width",
+        "description": "corgi should be located behind the flowers, not in front of them",
+        "steps": [
+            "Open the game window",
+            "Corgi should be behind the flowers, not in front of them",
+            "Corgi should be in the layer below the flowers"
+        ],
+        "importance": "high",
+        "passes": true
+    },
+    {
+        "category": "bugfix",
+        "description": "when rendered on a screen that longer than the background image width, there's a break in the scene. The game window should be rendered with no limit in width",
         "steps": [
             "Open the game window",
             "Resize window so that it's longer than the background image width",

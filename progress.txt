@@ -1,3 +1,5 @@
 Placed the scene in a half-height window: ground at the bottom, sky, clouds, and trees above it, sun in the upper right, and the corgi on the grass 25% from the left. Each asset keeps a screen-relative height so only the width crops.
 
 Lowered the mountain background onto the grass line and filled the strip above it with the sky blue from the top of the artwork.
+
+Lowered the corgi by the transparent padding under its paws so the feet sit on the grass line.
