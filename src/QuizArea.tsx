@@ -70,8 +70,7 @@ async function fetchQuestion(): Promise<Question> {
 export function QuizArea({ asking, running, onStart, onAnswer }: QuizAreaProps) {
   const [phase, setPhase] = useState<QuizPhase>('ready')
   const [question, setQuestion] = useState<Question | null>(null)
-  const [selected, setSelected] = useState<string | null>(null)
-  const [answeredCorrectly, setAnsweredCorrectly] = useState(false)
+  const [picked, setPicked] = useState<string | null>(null)
   const pendingQuestion = useRef<Promise<Question> | null>(null)
   const [attempt, setAttempt] = useState(0)
 
@@ -79,7 +78,7 @@ export function QuizArea({ asking, running, onStart, onAnswer }: QuizAreaProps) 
     if (!asking) return
     let cancelled = false
     setPhase('loading')
-    setSelected(null)
+    setPicked(null)
     const pending = pendingQuestion.current ?? fetchQuestion()
     pendingQuestion.current = pending
     pending
@@ -110,13 +109,12 @@ export function QuizArea({ asking, running, onStart, onAnswer }: QuizAreaProps) 
     onStart()
   }
 
-  function handleSubmit() {
-    if (!question || !selected || phase !== 'asking') return
-    const correct = selected === question.correct
-    setAnsweredCorrectly(correct)
+  function handlePick(option: string) {
+    if (!question || phase !== 'asking') return
+    setPicked(option)
     setPhase('result')
     holdQuestion(fetchQuestion())
-    onAnswer(correct)
+    onAnswer(option === question.correct)
   }
 
   const showSkeleton =
@@ -156,11 +154,10 @@ export function QuizArea({ asking, running, onStart, onAnswer }: QuizAreaProps) 
         <QuizQuestion
           imageUrl={question.imageUrl}
           options={question.options}
-          selected={selected}
+          correct={question.correct}
+          picked={picked}
           revealed={phase === 'result'}
-          answeredCorrectly={answeredCorrectly}
-          onSelect={setSelected}
-          onSubmit={handleSubmit}
+          onPick={handlePick}
         />
       ) : null}
     </section>

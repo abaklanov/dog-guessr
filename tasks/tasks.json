@@ -189,7 +189,7 @@
             "red color should mean that the answer is wrong",
             "the color should change immediately without any animation",
         ],
-        "passes": false
+        "passes": true
     },
     {
         "category": "ui",
@@ -267,5 +267,4 @@
             "If the dog breed selected does not have a parent breed, just show the selected breed name"
         ],
         "passes": false
-    }
-]
+    ]
