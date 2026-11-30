@@ -149,6 +149,16 @@
     },
     {
         "category": "bugfix",
+        "description": "The sad corgi should be scaled down",
+        "steps": [
+            "Sad corgi is taller than the normal corgi",
+            "Sad corgi should be scaled down to the same height as the normal corgi",
+        ],
+        "importance": "critical",
+        "passes": true
+    },
+    {
+        "category": "bugfix",
         "description": "If the player made a mistake, the corgi gets sad, but it doesn't run for the next barrier",
         "steps": [
             "If the player makes a mistake the corgi stays in the same position, not running for the next barrier",

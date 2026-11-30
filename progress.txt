@@ -15,3 +15,5 @@ Added a quiz area under the stage. Start hides after a click and sets the scene 
 Added a gate that slides from the right to the corgi over 2 seconds. The run stops when the transition ends.
 
 Added a breed quiz in the panel. A right answer jumps the corgi over the gate, a wrong answer shows the sad corgi for 2 seconds, then the next dog appears.
+
+Sized the sad corgi from the idle dog's head-to-paw span so the two bodies are the same height.
