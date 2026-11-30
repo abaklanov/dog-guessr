@@ -49,7 +49,7 @@
             "Corgi should be in the layer below the flowers"
         ],
         "importance": "high",
-        "passes": true
+        "passes": false
     },
     {
         "category": "bugfix",
@@ -61,7 +61,7 @@
             "There should be no horizontal scrollbar"
         ],
         "importance": "high",
-        "passes": false
+        "passes": true
     },
     {
         "category": "functional",

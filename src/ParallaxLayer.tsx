@@ -1,29 +1,30 @@
 type ParallaxLayerProps = {
   src: string
   className: string
-  imageClassName?: string
   duration: string
   isRunning: boolean
+  tileWidth: string
 }
 
 function ParallaxLayer({
   src,
   className,
-  imageClassName = 'h-full w-auto max-w-none shrink-0',
   duration,
   isRunning,
+  tileWidth,
 }: ParallaxLayerProps) {
   return (
     <div
-      className={`flex ${className}`}
+      className={`absolute left-0 w-full ${className}`}
       style={{
+        backgroundImage: `url(${src})`,
+        backgroundRepeat: 'repeat-x',
+        backgroundSize: 'auto 100%',
+        ['--tile-width' as string]: tileWidth,
         animation: `parallax-scroll ${duration} linear infinite`,
         animationPlayState: isRunning ? 'running' : 'paused',
       }}
-    >
-      <img src={src} alt="" className={imageClassName} />
-      <img src={src} alt="" className={imageClassName} aria-hidden />
-    </div>
+    />
   )
 }
 

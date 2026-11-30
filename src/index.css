@@ -9,9 +9,9 @@ body,
 
 @keyframes parallax-scroll {
   from {
-    transform: translateX(0);
+    background-position-x: 0;
   }
   to {
-    transform: translateX(-50%);
+    background-position-x: calc(-1 * var(--tile-width));
   }
 }

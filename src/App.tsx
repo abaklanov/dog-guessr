@@ -7,6 +7,19 @@ import sun from './assets/sun.png'
 import Corgi from './Corgi'
 import ParallaxLayer from './ParallaxLayer'
 
+const skyStripSize = { width: 2172, height: 724 }
+const groundSize = { width: 2168, height: 198 }
+const sceneHeight = skyStripSize.height + groundSize.height
+
+const stripHeight = (imageHeight: number) =>
+  `calc(50svh * ${imageHeight} / ${sceneHeight})`
+
+const tileWidth = (imageWidth: number) =>
+  `calc(50svh * ${imageWidth} / ${sceneHeight})`
+
+const skyTileWidth = tileWidth(skyStripSize.width)
+const groundTileWidth = tileWidth(groundSize.width)
+
 function App() {
   const [isRunning] = useState(false)
 
@@ -15,23 +28,25 @@ function App() {
       <div
         className="relative h-[50svh] w-full overflow-hidden bg-[#63cbfc]"
         style={{
-          ['--ground-height' as string]: 'calc(50svh * 198 / 922)',
-          ['--sky-height' as string]: 'calc(50svh * 724 / 922)',
-          ['--ground-line' as string]: 'calc(50svh * 150 / 922)',
-          ['--forest-bottom' as string]: 'calc(50svh * 83 / 922)',
+          ['--ground-height' as string]: stripHeight(groundSize.height),
+          ['--sky-height' as string]: stripHeight(skyStripSize.height),
+          ['--ground-line' as string]: `calc(50svh * 150 / ${sceneHeight})`,
+          ['--forest-bottom' as string]: `calc(50svh * 83 / ${sceneHeight})`,
         }}
       >
         <ParallaxLayer
           src={background}
-          className="absolute bottom-[var(--ground-line)] z-0 h-[var(--sky-height)]"
+          className="bottom-[var(--ground-line)] z-0 h-[var(--sky-height)]"
           duration="80s"
           isRunning={isRunning}
+          tileWidth={skyTileWidth}
         />
         <ParallaxLayer
           src={clouds}
-          className="absolute bottom-[var(--ground-height)] z-10 h-[var(--sky-height)]"
+          className="bottom-[var(--ground-height)] z-10 h-[var(--sky-height)]"
           duration="50s"
           isRunning={isRunning}
+          tileWidth={skyTileWidth}
         />
         <img
           src={sun}
@@ -40,15 +55,17 @@ function App() {
         />
         <ParallaxLayer
           src={forest}
-          className="absolute bottom-[var(--forest-bottom)] z-30 h-[var(--sky-height)]"
+          className="bottom-[var(--forest-bottom)] z-30 h-[var(--sky-height)]"
           duration="30s"
           isRunning={isRunning}
+          tileWidth={skyTileWidth}
         />
         <ParallaxLayer
           src={ground}
-          className="absolute bottom-0 z-40 h-[var(--ground-height)]"
+          className="bottom-0 z-40 h-[var(--ground-height)]"
           duration="16s"
           isRunning={isRunning}
+          tileWidth={groundTileWidth}
         />
         <Corgi isRunning={isRunning} />
       </div>
