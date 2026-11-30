@@ -49,7 +49,7 @@
             "Corgi should be in the layer below the flowers"
         ],
         "importance": "high",
-        "passes": false
+        "passes": true
     },
     {
         "category": "bugfix",

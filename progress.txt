@@ -5,3 +5,5 @@ Lowered the mountain background onto the grass line and filled the strip above i
 Lowered the corgi by the transparent padding under its paws so the feet sit on the grass line.
 
 Made each scrolling strip a full-width repeating background so the scene continues on any window width without a horizontal scrollbar.
+
+Moved the corgi under the ground strip so the flowers paint in front of it.
