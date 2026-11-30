@@ -267,4 +267,23 @@
             "If the dog breed selected does not have a parent breed, just show the selected breed name"
         ],
         "passes": false
-    ]
+    },
+    {
+        "category": "functional",
+        "description": "the question should start loading right after the answer, so there will be no flicking after the skeeton is off",
+        "steps": [
+            "the question start to load exactly when the corgi run to the barrier",
+            "the question start to load exactly after the answer is picked",
+        ],
+        "passes": true
+    },
+    {
+        "category": "bugfix",
+        "description": "Jumpipng corgi should be the same height as the running corgi",
+        "steps": [
+            "Jumping corgi is smaller than the running corgi",
+            "Jumping corgi should be scaled to the same height as the running corgi",
+        ],
+        "passes": false
+    }
+]

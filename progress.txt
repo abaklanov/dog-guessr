@@ -23,3 +23,5 @@ On a correct answer the corgi jumps in place. The gate it reached slides off to 
 The quiz shows a pulsing photo-and-options skeleton in the center while the corgi runs and while the next dog is loading.
 
 A breed click answers on its own. The clicked button turns green or red immediately, the other buttons stay brown and lock, and the Correct/Wrong line is gone.
+
+The next dog photo loads under the skeleton from the moment of Start or the breed click, and the skeleton stays until that photo has loaded.

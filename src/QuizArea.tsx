@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { PreloadedPhoto } from './quiz/PreloadedPhoto'
 import { QuizQuestion } from './quiz/QuizQuestion'
 import { QuizSkeleton, breedOptionCount } from './quiz/QuizSkeleton'
 
@@ -70,8 +71,11 @@ async function fetchQuestion(): Promise<Question> {
 export function QuizArea({ asking, running, onStart, onAnswer }: QuizAreaProps) {
   const [phase, setPhase] = useState<QuizPhase>('ready')
   const [question, setQuestion] = useState<Question | null>(null)
+  const [incoming, setIncoming] = useState<Question | null>(null)
+  const [photoReady, setPhotoReady] = useState(false)
   const [picked, setPicked] = useState<string | null>(null)
   const pendingQuestion = useRef<Promise<Question> | null>(null)
+  const readyUrl = useRef<string | null>(null)
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
@@ -80,13 +84,17 @@ export function QuizArea({ asking, running, onStart, onAnswer }: QuizAreaProps) 
     setPhase('loading')
     setPicked(null)
     const pending = pendingQuestion.current ?? fetchQuestion()
+    const startedHere = pendingQuestion.current === null
     pendingQuestion.current = pending
+    if (startedHere) {
+      readyUrl.current = null
+      setPhotoReady(false)
+      setIncoming(null)
+    }
     pending
       .then((next) => {
-        if (cancelled) return
-        pendingQuestion.current = null
-        setQuestion(next)
-        setPhase('asking')
+        if (cancelled || pendingQuestion.current !== pending) return
+        setIncoming(next)
       })
       .catch(() => {
         if (cancelled) return
@@ -98,9 +106,28 @@ export function QuizArea({ asking, running, onStart, onAnswer }: QuizAreaProps) 
     }
   }, [asking, attempt])
 
+  useEffect(() => {
+    if (!asking || !incoming || readyUrl.current !== incoming.imageUrl) return
+    pendingQuestion.current = null
+    setQuestion(incoming)
+    setPhase('asking')
+  }, [asking, incoming, photoReady])
+
   function holdQuestion(promise: Promise<Question>) {
     pendingQuestion.current = promise
-    promise.catch(() => undefined)
+    readyUrl.current = null
+    setPhotoReady(false)
+    setIncoming(null)
+    promise
+      .then((next) => {
+        if (pendingQuestion.current !== promise) return
+        setIncoming(next)
+      })
+      .catch(() => undefined)
+  }
+  function markPhotoReady(src: string) {
+    readyUrl.current = src
+    setPhotoReady(true)
   }
 
   function handleStart() {
@@ -138,6 +165,13 @@ export function QuizArea({ asking, running, onStart, onAnswer }: QuizAreaProps) 
         >
           Start
         </button>
+      ) : null}
+      {incoming && phase !== 'asking' && phase !== 'error' ? (
+        <PreloadedPhoto
+          src={incoming.imageUrl}
+          onReady={markPhotoReady}
+          onError={() => setPhase('error')}
+        />
       ) : null}
       {showSkeleton ? <QuizSkeleton /> : null}
       {phase === 'error' ? (
