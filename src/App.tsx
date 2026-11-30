@@ -6,6 +6,7 @@ import ground from './assets/ground.png'
 import sun from './assets/sun.png'
 import Corgi from './Corgi'
 import ParallaxLayer from './ParallaxLayer'
+import QuizArea from './QuizArea'
 
 const skyStripSize = { width: 2172, height: 724 }
 const groundSize = { width: 2168, height: 198 }
@@ -30,10 +31,13 @@ const grassLine = `calc(${sceneSpan(grassLineFromBottom)})`
 const forestBottom = `calc(${sceneSpan(forestBottomOffset)})`
 
 function App() {
-  const [isRunning] = useState(false)
+  const [isRunning, setIsRunning] = useState(false)
 
   return (
-    <div className="relative h-svh w-full" style={{ backgroundColor: skyColor }}>
+    <div
+      className="relative flex h-svh w-full flex-col"
+      style={{ backgroundColor: skyColor }}
+    >
       <div
         className="absolute inset-x-0 bottom-0"
         style={{ top: underlayTop, backgroundColor: underlayColor }}
@@ -83,6 +87,7 @@ function App() {
         />
         <Corgi isRunning={isRunning} />
       </div>
+      <QuizArea onStart={() => setIsRunning(true)} />
     </div>
   )
 }

@@ -95,4 +95,32 @@
         ],
         "passes": true
     },
+    {
+        "category": "functional",
+        "description": "Add quiz area under the game window",
+        "steps": [
+            "Open the main view",
+            "Add quiz area under the game window",
+            "Quiz area should contain a button called 'Start'",
+            "Clicking on the 'Start' button should start the quiz",
+            "Start button should disappear after clicking",
+            "clicking on the 'Start' button makes corgi run"
+        ],
+        "passes": true
+    },
+    {
+        "category": "functional",
+        "description": "Corgi run towards a barrier when the quiz starts and stops when the barrier is reached",
+        "steps": [
+            "Open the main view",
+            "Click start button",
+            "Corgi should run towards a barrier",
+            "Barrier should be a static image from assets folder",
+            "Barrier is getting closer to the corgi as time passes",
+            "Barrier should appear on right side of the screen",
+            "The whole sequence should take 2 seconds",
+            "Corgi should stop when the barrier is reached"
+        ],
+        "passes": false
+    }
 ]

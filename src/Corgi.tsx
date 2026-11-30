@@ -28,8 +28,8 @@ function Corgi({ isRunning }: CorgiProps) {
   return (
     <div
       className={`absolute left-1/4 z-30 h-[18svh] -translate-x-1/2 overflow-hidden ${isRunning
-        ? 'bottom-[calc(var(--ground-line)-18svh*70/496)] aspect-[772/496]'
-        : 'bottom-[calc(var(--ground-line)-18svh*50/910)] aspect-[980/910]'
+        ? 'bottom-[calc(var(--ground-line)-18svh*40/496)] aspect-[772/496]'
+        : 'bottom-[calc(var(--ground-line)-18svh*40/910)] aspect-[980/910]'
         }`}
     >
       <img

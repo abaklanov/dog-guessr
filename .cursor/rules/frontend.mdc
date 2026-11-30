@@ -1,10 +1,19 @@
 ---
 description: Frontend guidelines. 
+globs: src/components/**/*.tsx
 alwaysApply: true
 ---
 
 # Frontend guidelines
 
+- Use named exports, not default exports
+- Co-locate styles in a module CSS file if needed next to the component
+- Co-locate unit-tests next to the component
+- In case of multiple files related to the component put them into a separate folder
+- Keep components under 200 lines. Extract subcomponents into the same
+  directory when a file grows beyond that
+- Prefer composition over prop drilling. Pass children or render props
+  instead of threading data through multiple layers
 - Follow DRY. Share one definition for a value, style, or structure that is used more than once.
 - Name asset sizes, layout lengths, and other meaningful numbers as variables or constants. Do not leave raw numbers inline when the same value, or the same relationship, appears again.
 - Build derived lengths from those names so a later change stays in one place.
@@ -17,3 +26,5 @@ const sceneHeight = skyStripSize.height + groundSize.height
 const tileWidth = (imageWidth: number) =>
   `calc(50svh * ${imageWidth} / ${sceneHeight})`
 ```
+
+- Use naming for colors as well
