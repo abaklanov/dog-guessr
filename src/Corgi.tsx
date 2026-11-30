@@ -27,8 +27,8 @@ function Corgi({ isRunning }: CorgiProps) {
 
   return (
     <div
-      className={`absolute left-[25%] bottom-0 z-40 -translate-x-1/2 overflow-hidden ${
-        isRunning ? 'h-36 w-64' : 'h-44 w-48'
+      className={`absolute bottom-[var(--ground-line)] left-1/4 z-50 h-[18svh] -translate-x-1/2 overflow-hidden ${
+        isRunning ? 'aspect-[772/496]' : 'aspect-[980/910]'
       }`}
     >
       <img

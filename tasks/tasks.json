@@ -1,31 +1,45 @@
 [
     {
         "category": "functional",
-        "description": "Game window is 50% of the screen height and does not scroll",
+        "description": "All elements should be at the right position",
         "steps": [
             "Open the game window",
-            "Verify the window is 50% of the screen height",
-            "Verify the window does not scroll"
+            "Game window should be 50% of the screen height",
+            "Use assets from the assets folder",
+            "Ground should be at the bottom of the game window",
+            "Background should be at the top of the ground",
+            "Trees should be at the top of the ground",
+            "Clouds should be in the sky and not overlapping with the ground",
+            "Corgi should be on the ground",
+            "Corgi should be positioned to the left of the screen, 25% from the left edge",
+            "Sun should be in the sky in the right corner",
+            "Elements should have their own SCALED AND NON-CLIPPED height",
+            "The height proportion of the elements should be relative to the screen",
+            "Elements can be cropped in the width on smaller screens",
         ],
-        "passes": true
+        "passes": false
+    },
+    {
+        "category": "bugfix",
+        "description": "background with mountains is still too high and there's a gap",
+        "steps": [
+            "Open the game window",
+            "Background with mountains should be at the top of the ground",
+            "If there's a gap on top due to sky moving down, the blue background can be introduced to fill the gap"
+        ],
+        "passes": false
     },
     {
         "category": "functional",
-        "description": "Put corgi to the right position",
-        "steps": [
-            "Open the game window",
-            "Corgi should be positioned to the right of the screen, 25% from the right edge",
-            "Corgi should be on top of the ground"
-        ],
-        "passes": true
-    },
-    {
-        "category": "functional",
-        "description": "In mobile view clouds and trees should be bigger",
+        "description": "Every object in game window should scale accordingly",
         "steps": [
             "Open the game window in mobile view",
-            "Clouds should be bigger",
-            "Trees should be bigger"
+            "Background should scale",
+            "Trees should scale",
+            "Clouds should scale",
+            "Corgi should scale",
+            "Ground should scale",
+            "Sun should scale",
         ],
         "passes": false
     },
@@ -39,24 +53,5 @@
             "Verify that the tests are passing"
         ],
         "passes": false
-    },
-    {
-        "category": "functional",
-        "description": "Put corgi to the right position",
-        "steps": [
-            "Open the game window",
-            "Corgi should be positioned to the left of the screen, 25% from the left edge",
-            "Corgi should be on top of the ground"
-        ],
-        "passes": true
-    },
-    {
-        "category": "functional",
-        "description": "Change position of trees",
-        "steps": [
-            "Open the game window",
-            "Trees should be positioned at the top of the ground"
-        ],
-        "passes": false
-    },
+    }
 ]

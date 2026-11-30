@@ -9,7 +9,7 @@ type ParallaxLayerProps = {
 function ParallaxLayer({
   src,
   className,
-  imageClassName = 'w-1/2 max-w-none shrink-0',
+  imageClassName = 'h-full w-auto max-w-none shrink-0',
   duration,
   isRunning,
 }: ParallaxLayerProps) {
