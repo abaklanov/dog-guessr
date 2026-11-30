@@ -143,6 +143,7 @@ function App() {
       </div>
       <QuizArea
         asking={asking}
+        running={isRunning}
         onStart={beginApproach}
         onAnswer={(correct) => {
           if (correct) {

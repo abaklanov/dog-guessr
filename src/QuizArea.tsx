@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { QuizQuestion } from './quiz/QuizQuestion'
+import { QuizSkeleton, breedOptionCount } from './quiz/QuizSkeleton'
 
 const startButtonColor = '#2b241c'
-const optionColor = '#2b241c'
-const optionSelectedColor = '#8a5a2a'
-const correctColor = '#2f6b3a'
-const wrongColor = '#8a3a2a'
-const dogPhotoHeight = '18svh'
-const optionCount = 4
 const breedListUrl = 'https://dog.ceo/api/breeds/list/all'
 
 type BreedListResponse = {
@@ -29,15 +25,12 @@ type QuizPhase = 'ready' | 'waiting' | 'loading' | 'asking' | 'result' | 'error'
 
 type QuizAreaProps = {
   asking: boolean
+  running: boolean
   onStart: () => void
   onAnswer: (correct: boolean) => void
 }
 
 let cachedBreeds: string[] | null = null
-
-function breedLabel(breed: string) {
-  return breed.charAt(0).toUpperCase() + breed.slice(1)
-}
 
 function shuffle(breeds: string[]) {
   const copy = [...breeds]
@@ -64,7 +57,7 @@ async function fetchQuestion(): Promise<Question> {
   const breeds = await loadBreeds()
   const correct = breeds[Math.floor(Math.random() * breeds.length)]
   const options = new Set<string>([correct])
-  while (options.size < optionCount) {
+  while (options.size < breedOptionCount) {
     options.add(breeds[Math.floor(Math.random() * breeds.length)])
   }
   const response = await fetch(`https://dog.ceo/api/breed/${correct}/images/random`)
@@ -74,7 +67,7 @@ async function fetchQuestion(): Promise<Question> {
   return { imageUrl: body.message, options: shuffle([...options]), correct }
 }
 
-export function QuizArea({ asking, onStart, onAnswer }: QuizAreaProps) {
+export function QuizArea({ asking, running, onStart, onAnswer }: QuizAreaProps) {
   const [phase, setPhase] = useState<QuizPhase>('ready')
   const [question, setQuestion] = useState<Question | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
@@ -126,9 +119,16 @@ export function QuizArea({ asking, onStart, onAnswer }: QuizAreaProps) {
     onAnswer(correct)
   }
 
+  const showSkeleton =
+    phase !== 'ready' &&
+    phase !== 'error' &&
+    phase !== 'asking' &&
+    (running || asking || phase === 'waiting' || phase === 'loading')
+
   return (
     <section
       aria-label="Quiz"
+      aria-busy={showSkeleton}
       className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center gap-4 overflow-auto px-6 py-4"
     >
       {phase === 'ready' ? (
@@ -141,7 +141,7 @@ export function QuizArea({ asking, onStart, onAnswer }: QuizAreaProps) {
           Start
         </button>
       ) : null}
-      {phase === 'loading' ? <p>Loading a dog…</p> : null}
+      {showSkeleton ? <QuizSkeleton /> : null}
       {phase === 'error' ? (
         <button
           type="button"
@@ -152,47 +152,16 @@ export function QuizArea({ asking, onStart, onAnswer }: QuizAreaProps) {
           Try again
         </button>
       ) : null}
-      {question && (phase === 'asking' || phase === 'result') ? (
-        <>
-          <img
-            src={question.imageUrl}
-            alt="Dog to identify"
-            className="max-w-full object-contain"
-            style={{ height: dogPhotoHeight }}
-          />
-          <div className="grid w-full max-w-md grid-cols-2 gap-3" role="group" aria-label="Breed options">
-            {question.options.map((option) => (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={selected === option}
-                disabled={phase === 'result'}
-                className="rounded-full px-4 py-2 text-sm font-medium text-white disabled:opacity-80"
-                style={{
-                  backgroundColor: selected === option ? optionSelectedColor : optionColor,
-                }}
-                onClick={() => setSelected(option)}
-              >
-                {breedLabel(option)}
-              </button>
-            ))}
-          </div>
-          {phase === 'asking' ? (
-            <button
-              type="button"
-              className="rounded-full px-8 py-3 text-lg font-medium text-white disabled:opacity-40"
-              style={{ backgroundColor: startButtonColor }}
-              disabled={selected === null}
-              onClick={handleSubmit}
-            >
-              Submit
-            </button>
-          ) : (
-            <p role="status" style={{ color: answeredCorrectly ? correctColor : wrongColor }}>
-              {answeredCorrectly ? 'Correct' : 'Wrong'}
-            </p>
-          )}
-        </>
+      {!showSkeleton && question && (phase === 'asking' || phase === 'result') ? (
+        <QuizQuestion
+          imageUrl={question.imageUrl}
+          options={question.options}
+          selected={selected}
+          revealed={phase === 'result'}
+          answeredCorrectly={answeredCorrectly}
+          onSelect={setSelected}
+          onSubmit={handleSubmit}
+        />
       ) : null}
     </section>
   )

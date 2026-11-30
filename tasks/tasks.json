@@ -178,7 +178,7 @@
             "build skeleton loader using tailwind css as a separate component"
         ],
         "importance": "high",
-        "passes": false
+        "passes": true
     },
     {
         "category": "ui",
@@ -247,4 +247,25 @@
         ],
         "passes": false
     },
+    {
+        "category": "ui",
+        "description": "The image should be on the left side of the quiz, so it can be bigger for all the devices",
+        "steps": [
+            "The image should be on the left side of the quiz",
+            "The image should be responsive",
+            "The answers should be on the right side of the quiz",
+            "The whole quiz should be responsive",
+            "The loading skeleton should reflect the new arrangment"
+        ],
+        "passes": false
+    },
+    {
+        "category": "functional",
+        "description": "If the dog breed selected has a parent breed, show in the form of <child> <parent>",
+        "steps": [
+            "If the dog breed selected has a parent breed, show in the form of <parent> <child>",
+            "If the dog breed selected does not have a parent breed, just show the selected breed name"
+        ],
+        "passes": false
+    }
 ]

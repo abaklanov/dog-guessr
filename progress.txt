@@ -19,3 +19,5 @@ Added a breed quiz in the panel. A right answer jumps the corgi over the gate, a
 Sized the sad corgi from the idle dog's head-to-paw span so the two bodies are the same height.
 
 On a correct answer the corgi jumps in place. The gate it reached slides off to the left while the next gate rolls in from outside the right edge at the same speed.
+
+The quiz shows a pulsing photo-and-options skeleton in the center while the corgi runs and while the next dog is loading.
