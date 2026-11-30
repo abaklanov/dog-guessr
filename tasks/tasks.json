@@ -122,5 +122,66 @@
             "Corgi should stop when the barrier is reached"
         ],
         "passes": true
-    }
+    },
+    {
+        "category": "functional",
+        "description": "Play quiz. The quiz is guessing the dogs breed on the picture",
+        "steps": [
+            "Open the main view",
+            "Click start button",
+            "Corgi should run towards a barrier",
+            "quiz should be displayed",
+            "quiz should contain a picture of a dog",
+            "picture should be displayed in the center of the quiz",
+            "picture is taken from the dog api",
+            "dog api documentation is https://dog.ceo/dog-api/documentation",
+            "picture is a random image of a dog",
+            "quiz should contain 4 options to choose from",
+            "options are taken from the dog api. The API returns a list of breeds, you should take a random breed from the list and then take a random image of that breed",
+            "quiz should contain a button to submit the answer",
+            "clicking on the submit button should submit the answer",
+            "clicking on the submit button should show the result",
+            "if the answer is correct, the corgi should jump over the barrier",
+            "if the answer is wriong, the corgi should get sad for 2 seconds",
+            "the quiz will continue with the next question",
+        ],
+        "passes": false
+    },
+    {
+        "category": "functional",
+        "description": "Show results when the quiz is finished",
+        "steps": [
+            "the player gets a score for each correct answer",
+            "the player should get 5 right answers to win",
+            "the player gets 8 attempts",
+            "the player should be able to see the score and the attempts left",
+            "the player should be able to see the correct answer after each attempt",
+            "when the player gets a correct answer, the score and attempts should be increased",
+            "when the player gets a wrong answer, the attempts should be decreased",
+            "when the player gets a wrong answer, the score should not be increased",
+        ],
+        "passes": false
+    },
+    {
+        "category": "functional",
+        "description": "Show results when the quiz is finished",
+        "steps": [
+            "when the player wins, the quiz should be finished",
+            "when the player wins, the corgi gets happy",
+            "when the player loses, the corgi gets sad",
+            "when the player wins, no new barrier appears",
+            "when the plater wins, the quiz should be finished",
+        ],
+        "passes": false
+    },
+    {
+        "category": "functional",
+        "description": "Cache the list of breeds requested from the dog api",
+        "steps": [
+            "get the list of breeds from the dog api",
+            "cache the list of breeds",
+            "cache for a week"
+        ],
+        "passes": false
+    },
 ]
