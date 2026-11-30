@@ -1,0 +1,17 @@
+---
+description: Versioning rules for commits. 
+alwaysApply: false
+---
+
+# Never mention agents
+
+Do not mention an agent, assistant, or Cursor anywhere in a commit.
+
+- Do not add a `Co-authored-by` trailer
+- Do not pass `--trailer`
+- Do not name an agent in the subject or the body
+
+# Commit messages
+
+- Put a concise imperative-style description of the change into the header of the commit message
+- If the changes are significant, put a bullet list of what was done into the body of the commit message
