@@ -1,0 +1,19 @@
+---
+description: Frontend guidelines. 
+alwaysApply: true
+---
+
+# Frontend guidelines
+
+- Follow DRY. Share one definition for a value, style, or structure that is used more than once.
+- Name asset sizes, layout lengths, and other meaningful numbers as variables or constants. Do not leave raw numbers inline when the same value, or the same relationship, appears again.
+- Build derived lengths from those names so a later change stays in one place.
+
+```tsx
+const skyStripSize = { width: 2172, height: 724 }
+const groundSize = { width: 2168, height: 198 }
+const sceneHeight = skyStripSize.height + groundSize.height
+
+const tileWidth = (imageWidth: number) =>
+  `calc(50svh * ${imageWidth} / ${sceneHeight})`
+```
