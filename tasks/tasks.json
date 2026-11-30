@@ -73,5 +73,26 @@
             "Verify that the tests are passing"
         ],
         "passes": false
-    }
+    },
+    {
+        "category": "functional",
+        "description": "The sky background should have an offset of 10% of the ground height on the bottom",
+        "steps": [
+            "Open the game window",
+            "Sky background should have an offset of 10% of the ground height on the bottom",
+            "Blue background is not seen through gaps in the ground",
+        ],
+        "passes": false
+    },
+    {
+        "category": "functional",
+        "description": "Add background under the game window",
+        "steps": [
+            "Open the game window",
+            "Background color should be of light color",
+            "Background should be under the ground layer",
+            "Background should have an offset, it should overlap 10% of ground height, so it will cover up the gaps in the ground",
+        ],
+        "passes": false
+    },
 ]
