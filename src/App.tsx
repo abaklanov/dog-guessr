@@ -66,7 +66,7 @@ function App() {
     setPose('jumping')
     setGates((current) => [
       ...current.map((gate) =>
-        gate.mode === 'approach' ? { ...gate, mode: 'exit' as const } : gate,
+        gate.mode === 'exit' ? gate : { ...gate, mode: 'exit' as const },
       ),
       { id, mode: 'enter' },
     ])
