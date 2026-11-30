@@ -17,7 +17,7 @@
             "The height proportion of the elements should be relative to the screen",
             "Elements can be cropped in the width on smaller screens",
         ],
-        "passes": false
+        "passes": true
     },
     {
         "category": "bugfix",
@@ -27,20 +27,29 @@
             "Background with mountains should be at the top of the ground",
             "If there's a gap on top due to sky moving down, the blue background can be introduced to fill the gap"
         ],
+        "importance": "high",
         "passes": false
     },
     {
-        "category": "functional",
-        "description": "Every object in game window should scale accordingly",
+        "category": "bugfix",
+        "description": "corgi is located a couple of pixels above the ground, should be presicely on top",
         "steps": [
-            "Open the game window in mobile view",
-            "Background should scale",
-            "Trees should scale",
-            "Clouds should scale",
-            "Corgi should scale",
-            "Ground should scale",
-            "Sun should scale",
+            "Open the game window",
+            "Corgi should be on the ground, not a couple of pixels above it"
         ],
+        "importance": "high",
+        "passes": false
+    },
+    {
+        "category": "bugfix",
+        "description": "when rendered on a screen that longer thatn the background image width, there's a break in the scene. The game window should be rendered with no limit in width",
+        "steps": [
+            "Open the game window",
+            "Resize window so that it's longer than the background image width",
+            "Make sure that there's no break in the scene on the right side",
+            "There should be no horizontal scrollbar"
+        ],
+        "importance": "high",
         "passes": false
     },
     {
