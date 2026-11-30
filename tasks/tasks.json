@@ -93,6 +93,6 @@
             "Background should be under the ground layer",
             "Background should have an offset, it should overlap 10% of ground height, so it will cover up the gaps in the ground",
         ],
-        "passes": false
+        "passes": true
     },
 ]

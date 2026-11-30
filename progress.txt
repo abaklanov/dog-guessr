@@ -7,3 +7,5 @@ Lowered the corgi by the transparent padding under its paws so the feet sit on t
 Made each scrolling strip a full-width repeating background so the scene continues on any window width without a horizontal scrollbar.
 
 Moved the corgi under the ground strip so the flowers paint in front of it.
+
+Added a light backdrop from 10% of the ground height above the stage bottom to the bottom of the screen, behind the ground.

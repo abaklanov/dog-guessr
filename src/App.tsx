@@ -10,28 +10,42 @@ import ParallaxLayer from './ParallaxLayer'
 const skyStripSize = { width: 2172, height: 724 }
 const groundSize = { width: 2168, height: 198 }
 const sceneHeight = skyStripSize.height + groundSize.height
+const stageHeight = '50svh'
+const groundGapOverlap = 0.1
+const skyColor = '#63cbfc'
+const underlayColor = '#f4f0e6'
 
-const stripHeight = (imageHeight: number) =>
-  `calc(50svh * ${imageHeight} / ${sceneHeight})`
+const grassLineFromBottom = 150
+const forestBottomOffset = 83
 
-const tileWidth = (imageWidth: number) =>
-  `calc(50svh * ${imageWidth} / ${sceneHeight})`
+const sceneSpan = (span: number) =>
+  `${stageHeight} * ${span} / ${sceneHeight}`
 
-const skyTileWidth = tileWidth(skyStripSize.width)
-const groundTileWidth = tileWidth(groundSize.width)
+const groundStripHeight = `calc(${sceneSpan(groundSize.height)})`
+const skyStripHeight = `calc(${sceneSpan(skyStripSize.height)})`
+const skyTileWidth = `calc(${sceneSpan(skyStripSize.width)})`
+const groundTileWidth = `calc(${sceneSpan(groundSize.width)})`
+const underlayTop = `calc(${stageHeight} - ${sceneSpan(groundSize.height)} * ${groundGapOverlap})`
+const grassLine = `calc(${sceneSpan(grassLineFromBottom)})`
+const forestBottom = `calc(${sceneSpan(forestBottomOffset)})`
 
 function App() {
   const [isRunning] = useState(false)
 
   return (
-    <div className="h-svh w-full">
+    <div className="relative h-svh w-full" style={{ backgroundColor: skyColor }}>
       <div
-        className="relative h-[50svh] w-full overflow-hidden bg-[#63cbfc]"
+        className="absolute inset-x-0 bottom-0"
+        style={{ top: underlayTop, backgroundColor: underlayColor }}
+      />
+      <div
+        className="relative z-10 w-full overflow-hidden"
         style={{
-          ['--ground-height' as string]: stripHeight(groundSize.height),
-          ['--sky-height' as string]: stripHeight(skyStripSize.height),
-          ['--ground-line' as string]: `calc(50svh * 150 / ${sceneHeight})`,
-          ['--forest-bottom' as string]: `calc(50svh * 83 / ${sceneHeight})`,
+          height: stageHeight,
+          ['--ground-height' as string]: groundStripHeight,
+          ['--sky-height' as string]: skyStripHeight,
+          ['--ground-line' as string]: grassLine,
+          ['--forest-bottom' as string]: forestBottom,
         }}
       >
         <ParallaxLayer
